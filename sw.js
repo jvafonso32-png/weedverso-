@@ -1,4 +1,4 @@
-const CACHE_NAME = 'weedverso-v50';
+const CACHE_NAME = 'weedverso-v51';
 const PRECACHE_ASSETS = [
   './',
   'manifest.json',
@@ -6,8 +6,8 @@ const PRECACHE_ASSETS = [
   'apple-touch-icon.png',
   'core/app.css',
   'core/app.js',
-  'core/app.css?v=50',
-  'core/app.js?v=50'
+  'core/app.css?v=51',
+  'core/app.js?v=51'
 ];
 
 self.addEventListener('install', (event) => {
