@@ -866,7 +866,7 @@ const DEBTS_VIEW_KEY = CFG.debtsViewKey || `${KEY}_debts_view`;
 const USER_NAME = CFG.userName || '';
 const BRAND_SUBTITLE = CFG.brandSubtitle || 'painel pessoal';
 const WELCOME_MODAL_CFG = CFG.welcomeModal || null;
-const SW_PATH = CFG.swPath || 'sw.js?v=51';
+const SW_PATH = CFG.swPath || 'sw.js?v=52';
 
 try{
   var rawParams = window.location.hash || window.location.search || '';
@@ -1529,7 +1529,7 @@ const GIST_SYNC={
     try{
       const payload={
         files:{
-          GIST_STATE_FILE:{
+          [GIST_STATE_FILE]:{
             content:JSON.stringify(st,null,2)
           }
         }
@@ -8693,7 +8693,7 @@ function load(){
     // Salva snapshot de segurança das informações atuais, restaura se o storage caiu no fallback antigo (5803.23/0 dívidas) ou no estado revertido (377.08 / 4293.37) e limpa box de reserva residual se existir
     if(IS_DEFAULT_USER && state){
       try {
-        if (STORAGE && !STORAGE.getItem('rotina_prime_v2_sync_fix_v50')) {
+        if (STORAGE && !STORAGE.getItem('rotina_prime_v2_sync_fix_v52')) {
           STORAGE.setItem('rotina_prime_v2_sync_fix_v50', '1');
           const isCorruptedRevert = (
             (state.balances && state.balances.conta && Number(state.balances.conta.amount) === 377.08) ||
@@ -8853,9 +8853,9 @@ checkAuthAndStart();
 if('serviceWorker' in navigator){
   var swRefreshing=false;
   navigator.serviceWorker.addEventListener('controllerchange',function(){
-    if(!swRefreshing && sessionStorage.getItem('sw_ctrl_reload')!=='v51'){
+    if(!swRefreshing && sessionStorage.getItem('sw_ctrl_reload')!=='v52'){
       swRefreshing=true;
-      sessionStorage.setItem('sw_ctrl_reload','v51');
+      sessionStorage.setItem('sw_ctrl_reload','v52');
       window.location.replace(window.location.origin + window.location.pathname + '?t=' + Date.now());
     }
   });
